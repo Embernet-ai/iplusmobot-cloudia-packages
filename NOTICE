@@ -1,0 +1,8 @@
+# Notice
+
+The EmberNet Source License Agreement 1.0 in the LICENSE file covers the Containerfile, entrypoint script and documentation in this repository. It does not cover anything below, and nothing in it limits your rights under the vendors' own terms.
+
+* IPLUSMOBOT Cloudia server, router, coordination and Space Management packages: owned by IPLUSMOBOT, under its own license terms.
+* MySQL, Redis, InfluxDB and the base image packages: owned by their own open source licenses.
+
+These stay under their owners' terms. We redistribute them only as those terms allow, and we do not relicense them.
