@@ -50,3 +50,7 @@ podman build --platform linux/amd64 --build-arg CLOUDIA_VERSION=2.1.19-34 \
 ```
 
 CI builds on every push to `main` and smoke tests the real pod before it pushes anything. The smoke test fails if the migration doesn't finish, if any port stays down, if a database listens on a non-loopback address, or if rcsctl can't read the router version.
+
+## License
+
+Our packaging and documentation are under the EmberNet Source License Agreement 1.0, see [LICENSE](LICENSE). Vendor software stays under its owner's terms, see [NOTICE](NOTICE).
