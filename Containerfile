@@ -27,7 +27,7 @@ ARG LIBMRPC_VERSION=0.0.38-1202
 ARG RCSCTL_VERSION=0.0.8
 
 # ─── Stage 1: download + unpack the server tarball ───────────────────────────
-FROM ubuntu:20.04 AS unpacker
+FROM ubuntu:26.04 AS unpacker
 
 RUN apt-get update \
  && apt-get install -y --no-install-recommends curl ca-certificates \
@@ -54,7 +54,7 @@ RUN set -eux; \
     test -x /opt/jz/cloudia/bin/cloudserver_v2
 
 # ─── Stage 2: runtime image ──────────────────────────────────────────────────
-FROM ubuntu:20.04
+FROM ubuntu:26.04
 
 ARG CLOUDIA_VERSION
 ARG JZROUTER_VERSION
@@ -81,7 +81,8 @@ RUN apt-get update \
 
 # The vendor refuses to run as root (cloudia-init.sh) and its postinst scripts
 # chown to the invoking user, so give it a real one.
-RUN groupadd --gid 1000 jz \
+RUN (userdel -r ubuntu 2>/dev/null || true) \
+ && groupadd --gid 1000 jz \
  && useradd --uid 1000 --gid 1000 --home-dir /opt/jz --shell /bin/bash jz
 
 # dpkg -i, not dpkg-deb -x. rcsctl reads the router version with
